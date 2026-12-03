@@ -169,7 +169,9 @@ def resolve_path(path: Path, workdir: Path) -> Path:
 
     :param Path path: Path as given by the user.
     :param Path workdir: Working directory.
-    :returns Path: ``path`` if absolute, otherwise ``workdir / path``.
+    :returns Path: Expanded ``path`` if absolute, otherwise ``workdir / path``.
     """
+    if "\\" in str(path):
+        path = Path(str(path).replace("\\", "/"))
     path = path.expanduser()
     return path if path.is_absolute() else workdir / path
